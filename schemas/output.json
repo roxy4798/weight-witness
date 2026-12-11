@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "weight-witness output",
+  "type": "object",
+  "properties": {
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "margin_denominator": {
+      "const": 100000000
+    },
+    "alternatives": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+      },
+      "minProperties": 2,
+      "maxProperties": 32,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "strict_winner",
+              "guaranteed_co_winner",
+              "can_lose"
+            ]
+          },
+          "worst_margin": {
+            "type": "integer",
+            "minimum": -100000000,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "status",
+          "worst_margin"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "alternative": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "rival": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "minimum_margin": {
+            "type": "integer",
+            "minimum": -100000000,
+            "maximum": 100000000
+          },
+          "witness_weights": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+            },
+            "minProperties": 1,
+            "maxProperties": 32,
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            }
+          }
+        },
+        "required": [
+          "alternative",
+          "rival",
+          "minimum_margin",
+          "witness_weights"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 992
+    }
+  },
+  "required": [
+    "input_sha256",
+    "margin_denominator",
+    "alternatives",
+    "comparisons"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,22 @@
+{
+  "weight_bounds": {
+    "response": [
+      4000,
+      7000
+    ],
+    "coverage": [
+      3000,
+      6000
+    ]
+  },
+  "scores": {
+    "cedar": {
+      "response": 8000,
+      "coverage": 8500
+    },
+    "birch": {
+      "response": 7500,
+      "coverage": 7000
+    }
+  }
+}

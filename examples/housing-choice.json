@@ -1,0 +1,22 @@
+{
+  "weight_bounds": {
+    "commute": [
+      2000,
+      8000
+    ],
+    "space": [
+      2000,
+      8000
+    ]
+  },
+  "scores": {
+    "central": {
+      "commute": 9000,
+      "space": 4000
+    },
+    "riverside": {
+      "commute": 5000,
+      "space": 8000
+    }
+  }
+}

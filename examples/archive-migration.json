@@ -1,0 +1,33 @@
+{
+  "weight_bounds": {
+    "integrity": [
+      3500,
+      6500
+    ],
+    "retrieval": [
+      2000,
+      5000
+    ],
+    "cost": [
+      1000,
+      3500
+    ]
+  },
+  "scores": {
+    "cold_store": {
+      "integrity": 9000,
+      "retrieval": 4500,
+      "cost": 9500
+    },
+    "nearline": {
+      "integrity": 8500,
+      "retrieval": 7800,
+      "cost": 6800
+    },
+    "replicated": {
+      "integrity": 9700,
+      "retrieval": 8000,
+      "cost": 3000
+    }
+  }
+}
